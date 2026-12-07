@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAROMA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#000;color:#fff;min-height:100vh}
+.top{max-width:420px;margin:0 auto;padding:14px}
+.head{border:1px solid #2a2410;border-radius:14px;padding:12px;text-align:center;background:#0a0a0a}
+.head h1{color:#d4af37;letter-spacing:6px;font-size:26px;font-weight:400}
+.head p{color:#c9b78a;font-size:12px;margin-top:2px}
+.center{text-align:center;padding:28px 10px 10px}
+.bolt{font-size:110px;filter:drop-shadow(0 0 25px #ffcc00);line-height:1}
+.center h2{color:#e8c860;font-size:26px;margin-top:10px}
+.center p{color:#aaa;font-size:13px;margin-top:6px}
+.toggle{margin:20px auto;max-width:360px;border:1px solid #6b5a1e;border-radius:25px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:#111}
+.toggle b{font-weight:500;font-size:14px}
+.switch{width:52px;height:28px;background:#d4af37;border-radius:20px;position:relative}
+.switch::after{content:'';position:absolute;right:3px;top:3px;width:22px;height:22px;background:#fff2b0;border-radius:50%}
+.contacts-title{text-align:center;color:#c9a93a;font-size:11px;letter-spacing:1px;margin:14px 0}
+.person{display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid #1a1a1a;cursor:pointer}
+.avatar{width:56px;height:56px;border-radius:50%;border:2px solid #d4af37;display:flex;align-items:center;justify-content:center;font-size:26px;color:#d4af37;background:#0a0a0a;flex-shrink:0}
+.person b{font-size:18px;font-weight:600}
+.person small{color:#7ddb8a;font-size:12px}
+.signal{margin-left:auto;color:#d4af37;font-size:18px}
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:388px;background:#0d0d0d;border:1px solid #3a2f0a;border-radius:16px;display:flex;justify-content:space-around;padding:10px 0}
+.nav div{text-align:center;color:#a88d3a;font-size:11px}
+.nav div.active{color:#e8c860}
+.nav span{font-size:20px;display:block}
+#chatPage{display:none;max-width:420px;margin:0 auto;height:100vh;flex-direction:column;background:#000}
+.chat-head{border:1px solid #2a2410;border-radius:14px;margin:12px;padding:12px;display:flex;align-items:center;gap:12px}
+.chat-head b{font-size:20px}
+.chat-head small{color:#7ddb8a;font-size:13px}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.bubble{max-width:72%;padding:13px 15px;border-radius:16px;font-size:16px;line-height:1.4}
+.bubble small{display:block;font-size:11px;color:#8a7a3a;margin-top:6px}
+.in{align-self:flex-start;background:#1e1e1e;color:#fff;border-bottom-left-radius:4px}
+.out{align-self:flex-end;background:#f5d76e;color:#000;border-bottom-right-radius:4px}
+.out small{color:#7a6410;text-align:right}
+.inputBar{margin:12px;border:1px solid #2a2410;border-radius:25px;padding:6px;display:flex;gap:8px;align-items:center;background:#0a0a0a}
+.inputBar input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:10px;font-size:15px}
+.plus{width:34px;height:34px;border:2px solid #d4af37;border-radius:50%;color:#d4af37;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sendBtn{width:44px;height:44px;border-radius:50%;background:#f5d76e;border:none;font-size:22px}
+</style>
+</head>
+<body>
+<div id="homePage">
+<div class="top">
+<div class="head"><h1>NAROMA</h1><p>Virtual Network mode</p></div>
+<div class="center"><div class="bolt">⚡</div><h2>Virtual Network ON</h2><p>Connected without internet</p></div>
+<div class="toggle"><b>Virtual Network</b><div class="switch"></div></div>
+<div class="contacts-title">CONNECTED CONTACTS • 2 ONLINE</div>
+<div class="person" onclick="openChat('Bilal')"><div class="avatar">B</div><div><b>Bilal</b><br><small>● Online • Secure</small></div><div class="signal">▂▄▆</div></div>
+<div class="person" onclick="openChat('Basem')"><div class="avatar">B</div><div><b>Basem</b><br><small>● Online • Secure</small></div><div class="signal">▂▄▆</div></div>
+</div>
+<div class="nav"><div class="active"><span>🛡️</span>Network</div><div><span>👤</span>Contacts</div><div><span>⚙️</span>Settings</div></div>
+</div>
+<div
