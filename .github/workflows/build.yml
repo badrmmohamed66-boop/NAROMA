@@ -10,9 +10,11 @@ jobs:
           node-version: 20
       - run: npm install -g @capacitor/cli
       - run: |
+          mkdir -p www
+          cp index.html www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init NAROMA com.naroma.app --web-dir=.
+          npx cap init NAROMA com.naroma.app --web-dir=www
           npx cap add android
           npx cap sync
       - uses: actions/setup-java@v4
