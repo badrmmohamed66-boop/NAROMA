@@ -3,55 +3,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAROMA</title>
+<title>NAROMA CHAT</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7F0;color:#222}
-header{background:#5A2D1A;color:#fff;padding:18px;text-align:center;position:sticky;top:0}
-header h1{margin:0;font-size:30px;letter-spacing:3px}
-header p{margin:4px 0 0;opacity:.9}
-.hero{padding:20px;text-align:center}.hero h2{font-size:26px;margin:10px 0}.hero p{color:#666}
-.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
-.cats button{border:1px solid #E8CFC0;background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700}
-.cats button.on{background:#5A2D1A;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.card img{width:100%;height:130px;object-fit:cover}
-.card .b{padding:10px}.card h3{margin:0;font-size:16px}.card p{margin:4px 0;color:#888;font-size:13px}
-.price{font-weight:800;color:#5A2D1A}.card button{width:100%;margin-top:8px;background:#C98A5A;border:0;color:#fff;padding:9px;border-radius:10px;font-weight:800;cursor:pointer}
-.cart{position:fixed;bottom:14px;left:14px;right:14px;background:#1A1A1A;color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
-.cart button{background:#C98A5A;border:0;color:#fff;padding:9px 14px;border-radius:10px;font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0a0a0a;color:#fff;height:100vh;overflow:hidden}
+.gold{background:linear-gradient(135deg,#f6d365,#d4af37,#a67c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#login{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;padding:20px;text-align:center}
+.logo{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#ffeaa7,#d4af37,#8a6d00);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 0 40px #d4af3766;margin-bottom:18px}
+#login h1{font-size:34px;letter-spacing:2px}
+#login p{color:#aaa;margin:8px 0 20px}
+#login input{width:100%;max-width:320px;padding:15px;border-radius:15px;border:1px solid #333;background:#111;color:#fff;font-size:16px;text-align:center;outline:none}
+#login button{width:100%;max-width:320px;margin-top:12px;padding:15px;border:none;border-radius:15px;background:linear-gradient(135deg,#f6d365,#d4af37);font-weight:900;font-size:17px;cursor:pointer}
+.app{display:flex;height:100vh}
+.sidebar{width:100%;max-width:360px;background:#111;border-left:1px solid #222;display:flex;flex-direction:column}
+@media(min-width:700px){.sidebar{width:360px}}
+.header{padding:16px;background:#000;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center}
+.header b{font-size:20px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f6d365,#a67c00);display:flex;align-items:center;justify-content:center;font-size:20px;color:#000;font-weight:900}
+.search{margin:12px;padding:11px 14px;border-radius:20px;background:#1e1e1e;border:none;color:#fff;width:calc(100% - 24px);outline:none}
+.chat-item{display:flex;gap:12px;padding:13px 16px;cursor:pointer;border-bottom:1px solid #1a1a1a}
+.chat-item.active{background:#1d1a0a;border-right:3px solid #d4af37}
+.chat-item:hover{background:#1a1a1a}
+.chat-item .info{flex:1}
+.chat-item .info div{display:flex;justify-content:space-between}
+.chat-item small{color:#888}
+.dot{width:10px;height:10px;background:#25D366;border-radius:50%;display:inline-block}
+.chat-area{flex:1;display:none;flex-direction:column;background:#0a0a0a;background-image:radial-gradient(#d4af3711 1px,transparent 1px);background-size:22px 22px}
+.chat-area.open{display:flex}
+@media(max-width:700px){.sidebar.hide{ display:none } .chat-area.open{width:100%}}
+.chat-head{padding:12px 16px;background:#111;border-bottom:1px solid #222;display:flex;gap:12px;align-items:center}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:75%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;position:relative}
+.msg.me{align-self:flex-start;background:linear-gradient(135deg,#f6d365,#d4af37);color:#000;border-bottom-right-radius:4px}
+.msg.other{align-self:flex-end;background:#1e1e1e;border-bottom-left-radius:4px}
+.msg span{font-size:10px;display:block;margin-top:4px;opacity:.6}
+.input-bar{padding:12px;background:#111;display:flex;gap:8px;align-items:center}
+.input-bar input{flex:1;padding:13px 16px;border-radius:25px;background:#1e1e1e;border:none;color:#fff;outline:none;font-size:15px}
+.input-bar button{width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,#f6d365,#d4af37);font-size:20px;cursor:pointer}
+.back{font-size:22px;cursor:pointer}
+.online{font-size:12px;color:#25D366}
 </style>
 </head>
 <body>
-<header><h1>NAROMA</h1><p>قهوة • مخبوزات • حلو</p></header>
-<div class="hero"><h2>أهلاً بيك في NAROMA ☕</h2><p>اطلب اللي بتحبه، وهيوصلك سخن</p></div>
-<div class="cats">
-<button class="on" onclick="filter('all',this)">الكل</button>
-<button onclick="filter('coffee',this)">قهوة</button>
-<button onclick="filter('bakery',this)">مخبوزات</button>
-<button onclick="filter('sweet',this)">حلو</button>
+
+<div id="login">
+  <div class="logo">⚡</div>
+  <h1><span class="gold">NAROMA</span> CHAT</h1>
+  <p>أسرع شات في مصر ⚡ دردش مع صحابك دلوقتي</p>
+  <input id="myName" placeholder="اكتب اسمك... مثال: مودي">
+  <button onclick="enter()">دخول الشات ⚡</button>
+  <small style="color:#666;margin-top:12px">بدون تسجيل - ادخل باسمك بس</small>
 </div>
-<div class="grid" id="grid"></div>
-<div class="cart"><span id="txt">السلة فاضية</span><button onclick="order()">اطلب واتساب</button></div>
+
+<div class="app">
+  <div class="sidebar" id="sidebar">
+    <div class="header"><b><span class="gold">NAROMA</span> CHAT</b><div class="avatar" id="myAvatar">M</div></div>
+    <input class="search" placeholder="🔍 ابحث في الشاتات...">
+    <div id="list"></div>
+  </div>
+  <div class="chat-area" id="chatArea">
+    <div class="chat-head">
+      <span class="back" onclick="closeChat()">‹</span>
+      <div class="avatar" id="chatAvatar">💬</div>
+      <div style="flex:1"><b id="chatName">الغرفة العامة</b><div class="online" id="chatOnline">● 128 متصل الآن</div></div>
+      <span>📞</span><span>📹</span>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="input-bar">
+      <span style="font-size:22px">😀</span>
+      <input id="msgInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')send()">
+      <button onclick="send()">⚡</button>
+    </div>
+  </div>
+</div>
+
 <script>
-let cart=0,total=0;
-let items=[
-{n:'اسبريسو',c:'coffee',p:60,img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500'},
-{n:'لاتيه',c:'coffee',p:75,img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500'},
-{n:'كابتشينو',c:'coffee',p:70,img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500'},
-{n:'كرواسون',c:'bakery',p:45,img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500'},
-{n:'سينابون',c:'bakery',p:55,img:'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=500'},
-{n:'تشيز كيك',c:'sweet',p:90,img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500'},
-{n:'براونيز',c:'sweet',p:65,img:'https://images.unsplash.com/photo-1606313564200-e2625c5d76c3?w=500'},
-{n:'ايس لاتيه',c:'coffee',p:80,img:'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500'}
+let myName = localStorage.getItem('naroma_name') || '';
+let current = 0;
+let rooms = [
+ {name:'الغرفة العامة 🔥', last:'يلا يا شباب مين صاحي؟', time:'الآن', online:'128 متصل', emoji:'🔥', msgs:[{from:'سارة', text:'ازيكم يا جماعة عاملين ايه؟ ❤️', time:'10:12'},{from:'مودي', text:'الحمدلله يا سارة انتي اخبارك', time:'10:13'},{from:'كريم', text:'مين هيلعب كورة النهاردة؟ ⚽', time:'10:15'}]},
+ {name:'ضحك وهزار 😂', last:'فيديو امبارح موت ضحك', time:'5 د', online:'86 متصل', emoji:'😂', msgs:[{from:'زياد', text:'شوفتوا الميم الجديد؟ 😂😂', time:'09:40'},{from:'نور', text:'ابعتو بسرعة', time:'09:41'}]},
+ {name:'كورة ⚽', last:'الأهلي كسب امبارح', time:'12 د', online:'214 متصل', emoji:'⚽', msgs:[{from:'عمر', text:'الماتش كان جامد اوي', time:'08:20'},{from:'يوسف', text:'الجون التاني عالمي 🔥', time:'08:22'}]},
+ {name:'أغاني ومزيكا 🎵', last:'اسمعوا التراك الجديد ده', time:'20 د', online:'64 متصل', emoji:'🎵', msgs:[{from:'ليلى', text:'مين بيحب عمرو دياب؟', time:'07:50'},{from:'آدم', text:'انااااا ❤️', time:'07:52'}]},
+ {name:'صحاب القاهرة 🇪🇬', last:'مين قريب من مدينة نصر؟', time:'1 س', online:'45 متصل', emoji:'🇪🇬', msgs:[{from:'مريم', text:'انا من مدينة نصر', time:'06:10'}]},
 ];
-function render(f='all'){
-document.getElementById('grid').innerHTML=items.filter(i=>f=='all'||i.c==f).map((i,idx)=>`<div class="card"><img src="${i.img}"><div class="b"><h3>${i.n}</h3><p>طازة و سخن</p><div class="price">${i.p} ج</div><button onclick="add(${i.p})">أضف للسلة +</button></div></div>`).join('');
+function renderList(){
+ document.getElementById('list').innerHTML = rooms.map((r,i)=>`<div class="chat-item ${i===current?'active':''}" onclick="openChat(${i})"><div class="avatar">${r.emoji}</div><div class="info"><div><b>${r.name}</b><small>${r.time}</small></div><small>${r.last}</small></div></div>`).join('');
 }
-function filter(f,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render(f)}
-function add(p){cart++;total+=p;document.getElementById('txt').innerText=`${cart} منتج - ${total} ج`}
-function order(){if(cart==0){alert('السلة فاضية، اختار حاجة الأول');return}alert(`شكراً! طلبك ${cart} منتج بـ ${total} ج - هنكلمك للتأكيد`)}
-render();
+function enter(){
+ let v=document.getElementById('myName').value.trim();
+ if(!v) return alert('اكتب اسمك الأول');
+ myName=v; localStorage.setItem('naroma_name',v);
+ document.getElementById('login').style.display='none';
+ document.getElementById('myAvatar').innerText=v[0].toUpperCase();
+ renderList(); openChat(0);
+}
+if(myName){ document.getElementById('login').style.display='none'; document.getElementById('myName').value=myName; document.getElementById('myAvatar').innerText=myName[0].toUpperCase(); }
+function openChat(i){
+ current=i; renderList();
+ document.getElementById('chatArea').classList.add('open');
+ document.getElementById('sidebar').classList.add('hide');
+ document.getElementById('chatName').innerText=rooms[i].name;
+ document.getElementById('chatAvatar').innerText=rooms[i].emoji;
+ document.getElementById('chatOnline').innerText='● '+rooms[i].online+' الآن';
+ renderMsgs();
+}
+function closeChat(){ document.getElementById('chatArea').classList.remove('open'); document.getElementById('sidebar').classList.remove('hide'); }
+function renderMsgs(){
+ let box=document.getElementById('msgs');
+ box.innerHTML=rooms[current].msgs.map(m=>`<div class="msg ${m.from===myName?'me':'other'}">${m.from!==myName?'<b style="font-size:12px;color:#d4af37">'+m.from+'</b>':''}${m.text}<span>${m.time}</span></div>`).join('');
+ box.scrollTop=box.scrollHeight;
+}
+function send(){
+ let inp=document.getElementById('msgInput'); let t=inp.value.trim(); if(!t) return;
+ let now=new Date(); let time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+ rooms[current].msgs.push({from:myName||'أنا', text:t, time});
+ rooms[current].last=t;
+ inp.value=''; renderMsgs(); renderList();
+ setTimeout(()=>{ let replies=['حلو اوي 😂','اتفق معاك والله 🔥','كمل كمل','😂😂😂','عاش يا وحش ⚡']; let names=['سارة','كريم','نور','زياد']; let r=replies[Math.floor(Math.random()*replies.length)]; let n=names[Math.floor(Math.random()*names.length)]; rooms[current].msgs.push({from:n,text:r,time}); rooms[current].last=r; renderMsgs(); renderList(); },1200);
+}
+renderList(); if(myName) openChat(0);
 </script>
 </body>
 </html>
