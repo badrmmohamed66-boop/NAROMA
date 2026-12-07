@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAROMA</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#FFF7F0;color:#222}
+header{background:#5A2D1A;color:#fff;padding:18px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:30px;letter-spacing:3px}
+header p{margin:4px 0 0;opacity:.9}
+.hero{padding:20px;text-align:center}.hero h2{font-size:26px;margin:10px 0}.hero p{color:#666}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+.cats button{border:1px solid #E8CFC0;background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.cats button.on{background:#5A2D1A;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.card img{width:100%;height:130px;object-fit:cover}
+.card .b{padding:10px}.card h3{margin:0;font-size:16px}.card p{margin:4px 0;color:#888;font-size:13px}
+.price{font-weight:800;color:#5A2D1A}.card button{width:100%;margin-top:8px;background:#C98A5A;border:0;color:#fff;padding:9px;border-radius:10px;font-weight:800;cursor:pointer}
+.cart{position:fixed;bottom:14px;left:14px;right:14px;background:#1A1A1A;color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.cart button{background:#C98A5A;border:0;color:#fff;padding:9px 14px;border-radius:10px;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>NAROMA</h1><p>قهوة • مخبوزات • حلو</p></header>
+<div class="hero"><h2>أهلاً بيك في NAROMA ☕</h2><p>اطلب اللي بتحبه، وهيوصلك سخن</p></div>
+<div class="cats">
+<button class="on" onclick="filter('all',this)">الكل</button>
+<button onclick="filter('coffee',this)">قهوة</button>
+<button onclick="filter('bakery',this)">مخبوزات</button>
+<button onclick="filter('sweet',this)">حلو</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="cart"><span id="txt">السلة فاضية</span><button onclick="order()">اطلب واتساب</button></div>
+<script>
+let cart=0,total=0;
+let items=[
+{n:'اسبريسو',c:'coffee',p:60,img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500'},
+{n:'لاتيه',c:'coffee',p:75,img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500'},
+{n:'كابتشينو',c:'coffee',p:70,img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500'},
+{n:'كرواسون',c:'bakery',p:45,img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500'},
+{n:'سينابون',c:'bakery',p:55,img:'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=500'},
+{n:'تشيز كيك',c:'sweet',p:90,img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500'},
+{n:'براونيز',c:'sweet',p:65,img:'https://images.unsplash.com/photo-1606313564200-e2625c5d76c3?w=500'},
+{n:'ايس لاتيه',c:'coffee',p:80,img:'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500'}
+];
+function render(f='all'){
+document.getElementById('grid').innerHTML=items.filter(i=>f=='all'||i.c==f).map((i,idx)=>`<div class="card"><img src="${i.img}"><div class="b"><h3>${i.n}</h3><p>طازة و سخن</p><div class="price">${i.p} ج</div><button onclick="add(${i.p})">أضف للسلة +</button></div></div>`).join('');
+}
+function filter(f,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render(f)}
+function add(p){cart++;total+=p;document.getElementById('txt').innerText=`${cart} منتج - ${total} ج`}
+function order(){if(cart==0){alert('السلة فاضية، اختار حاجة الأول');return}alert(`شكراً! طلبك ${cart} منتج بـ ${total} ج - هنكلمك للتأكيد`)}
+render();
+</script>
+</body>
+</html>
