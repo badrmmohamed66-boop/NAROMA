@@ -17,7 +17,8 @@ jobs:
           java-version: 17
       - run: npm init -y
       - run: npm install @capacitor/cli @capacitor/core @capacitor/android
-      - run: mkdir -p www && cp index.html www/index.html
+      - run: mkdir -p www
+- run: cp index.html www/index.html
 - run: npx cap init NAROMA com.naroma.app --web-dir=www
       - run: npx cap add android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
